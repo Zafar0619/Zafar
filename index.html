@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zafar Equbal - A New Dawn for Bediban Madhuban</title>
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins, Lato, Tiro Devanagari Hindi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lato:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+      /* Custom styles */
+      body {
+        font-family: "Lato", sans-serif;
+        background-color: #f8f9fa;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+      }
+      body.lang-hi {
+        font-family: "Tiro Devanagari Hindi", serif;
+      }
+      body.lang-hi h1,
+      body.lang-hi h2,
+      body.lang-hi h3 {
+        font-family: "Tiro Devanagari Hindi", serif;
+      }
+      /* Style for the 3D canvas */
+      #bg-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1; /* Behind content, in front of bg color */
+      }
+      /* Ensure header content is on top of the canvas */
+      .hero-content {
+        position: relative;
+        z-index: 10;
+      }
+      .text-theme-green {
+        color: #4a5c5a;
+      }
+      .bg-theme-green {
+        background-color: #4a5c5a;
+      }
+      .text-theme-marigold {
+        color: #ffc857;
+      }
+      .bg-theme-marigold {
+        background-color: #ffc857;
+      }
+      .border-theme-marigold {
+        border-color: #ffc857;
+      }
+
+      /* Styles for scroll animations */
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- ================================================== -->
+    <!-- Hero Section -->
+    <!-- ================================================== -->
+    <header
+      id="home"
+      class="relative h-screen w-full flex items-center justify-center text-white bg-theme-green"
+    >
+      <!-- 3D Background Canvas -->
+      <canvas id="bg-canvas"></canvas>
+
+      <!-- Sticky Navigation Bar (on top of canvas) -->
+      <nav
+        class="absolute top-0 left-0 w-full p-4 z-20 bg-black/20 backdrop-blur-sm"
+      >
+        <div class="container mx-auto flex justify-between items-center">
+          <a href="#home">
+            <img
+              src="/images/zafardp.jpg"
+              alt="Zafar Equbal Logo"
+              class="h-12 w-12 rounded-full object-cover border-2 border-white/75"
+            />
+          </a>
+          <div class="hidden md:flex space-x-6 text-lg items-center">
+            <a
+              href="#about"
+              id="nav-about"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >About</a
+            >
+            <a
+              href="#work"
+              id="nav-work"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >My Work</a
+            >
+            <a
+              href="#voice"
+              id="nav-voice"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >People's Voice</a
+            >
+            <a
+              href="#issues"
+              id="nav-issues"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >Issues</a
+            >
+            <a
+              href="#promise"
+              id="nav-promise"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >Promise</a
+            >
+            <a
+              href="#contact"
+              id="nav-contact"
+              class="hover:text-theme-marigold transition-colors duration-300"
+              >Contact</a
+            >
+            <button
+              id="lang-toggle-btn"
+              onclick="toggleLanguage()"
+              class="bg-white/20 text-white font-semibold px-4 py-2 rounded-lg border border-white/50 hover:bg-white/30 transition duration-300"
+            >
+              हिंदी / EN
+            </button>
+          </div>
+          <div class="md:hidden">
+            <button
+              id="lang-toggle-btn-mobile"
+              onclick="toggleLanguage()"
+              class="bg-white/20 text-white font-semibold px-4 py-2 rounded-lg border border-white/50 hover:bg-white/30 transition duration-300"
+            >
+              हिंदी / EN
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hero-content text-center p-6 md:p-8">
+        <h1
+          id="hero-name"
+          class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-4"
+        >
+          Zafar Equbal
+        </h1>
+        <p
+          id="hero-slogan"
+          class="text-lg sm:text-xl md:text-2xl font-light mb-8 max-w-2xl mx-auto"
+        >
+          A New Dawn for Bediban Madhuban: <br class="sm:hidden" />
+          <span class="font-bold">Youth. Honesty. Action.</span>
+        </p>
+        <a
+          href="#promise"
+          id="hero-cta"
+          class="inline-block bg-theme-marigold text-theme-green font-bold text-lg px-8 py-4 rounded-lg shadow-xl hover:bg-yellow-400 transition-transform transform hover:scale-105 duration-300 ease-in-out"
+        >
+          See My Vision
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================== -->
+      <!-- 1. About Me Section -->
+      <!-- ================================================== -->
+      <section id="about" class="fade-in-section py-16 md:py-24 bg-white">
+        <div
+          class="container mx-auto px-6 grid md:grid-cols-5 gap-12 items-center"
+        >
+          <div class="md:col-span-2">
+            <img
+              src="/images/zafardp.jpg"
+              alt="Zafar Equbal"
+              class="rounded-lg shadow-2xl w-full object-cover"
+              style="max-height: 500px"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <h2
+              id="about-title"
+              class="text-3xl md:text-4xl font-bold text-theme-green mb-4"
+            >
+              Son of This Soil, Working for Its People.
+            </h2>
+            <p id="about-text" class="text-lg text-gray-600 leading-relaxed">
+              I grew up on these very streets, drank the same water, and faced
+              the same challenges. My mission is not born from politics, but
+              from a deep-rooted desire to see our community thrive. I bring the
+              energy of youth and a commitment to transparent, tireless work for
+              Bediban Madhuban.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 2. My Work Section -->
+      <!-- ================================================== -->
+      <section id="work" class="fade-in-section py-16 md:py-24">
+        <div class="container mx-auto px-6 text-center">
+          <h2
+            id="work-title"
+            class="text-3xl md:text-4xl font-bold text-theme-green mb-12"
+          >
+            Action That Speaks Louder Than Words
+          </h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1: Water -->
+            <div
+              class="bg-white p-8 rounded-lg shadow-lg text-center transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <i class="fas fa-tint text-4xl text-theme-marigold mb-4"></i>
+              <h3
+                id="work1-title"
+                class="text-xl font-bold text-theme-green mb-2"
+              >
+                Nal-Jal Restoration
+              </h3>
+              <p id="work1-text" class="text-gray-600">
+                Ensured over 50 families regained access to clean drinking water
+                by leading the repair of the defunct Nal-Jal system.
+              </p>
+            </div>
+            <!-- Card 2: Roads -->
+            <div
+              class="bg-white p-8 rounded-lg shadow-lg text-center transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <i class="fas fa-road text-4xl text-theme-marigold mb-4"></i>
+              <h3
+                id="work2-title"
+                class="text-xl font-bold text-theme-green mb-2"
+              >
+                Road Connectivity
+              </h3>
+              <p id="work2-text" class="text-gray-600">
+                Organized and executed the repair of the critical path to the
+                main market, easing travel for our farmers and students.
+              </p>
+            </div>
+            <!-- Card 3: Corruption -->
+            <div
+              class="bg-white p-8 rounded-lg shadow-lg text-center transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <i class="fas fa-book-open text-4xl text-theme-marigold mb-4"></i>
+              <h3
+                id="work3-title"
+                class="text-xl font-bold text-theme-green mb-2"
+              >
+                Fighting Corruption
+              </h3>
+              <p id="work3-text" class="text-gray-600">
+                Successfully challenged the misuse of public funds, ensuring
+                money for the people is spent on the people.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 3. People's Voice Section -->
+      <!-- ================================================== -->
+      <section id="voice" class="fade-in-section py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6">
+          <h2
+            id="voice-title"
+            class="text-3xl md:text-4xl font-bold text-theme-green mb-12 text-center"
+          >
+            Hear Directly From Our Neighbors
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div
+              class="bg-gray-50 rounded-lg shadow-lg overflow-hidden transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <img
+                src="https://placehold.co/600x400/CCCCCC/FFFFFF?text=Video+Testimonial"
+                alt="Video testimonial"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <p id="test1-text" class="text-gray-600 italic">
+                  "For the first time, a leader has listened and delivered. The
+                  water problem we faced for years is finally solved."
+                </p>
+                <p
+                  id="test1-author"
+                  class="text-right font-bold text-theme-green mt-4"
+                >
+                  - A Resident, Ward 08
+                </p>
+              </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div
+              class="bg-gray-50 rounded-lg shadow-lg overflow-hidden transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <img
+                src="https://placehold.co/600x400/CCCCCC/FFFFFF?text=Video+Testimonial"
+                alt="Video testimonial"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <p id="test2-text" class="text-gray-600 italic">
+                  "The new road has made a huge difference for my children going
+                  to school. We are grateful for his hard work."
+                </p>
+                <p
+                  id="test2-author"
+                  class="text-right font-bold text-theme-green mt-4"
+                >
+                  - A Farmer's Family
+                </p>
+              </div>
+            </div>
+            <!-- Testimonial 3 -->
+            <div
+              class="bg-gray-50 rounded-lg shadow-lg overflow-hidden transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+            >
+              <img
+                src="https://placehold.co/600x400/CCCCCC/FFFFFF?text=Video+Testimonial"
+                alt="Video testimonial"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <p id="test3-text" class="text-gray-600 italic">
+                  "He is honest and accessible. You can talk to him directly,
+                  and he actually takes action."
+                </p>
+                <p
+                  id="test3-author"
+                  class="text-right font-bold text-theme-green mt-4"
+                >
+                  - A Local Shopkeeper
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 4. Problems We Face Section -->
+      <!-- ================================================== -->
+      <section id="issues" class="fade-in-section py-16 md:py-24">
+        <div class="container mx-auto px-6 text-center">
+          <h2
+            id="issues-title"
+            class="text-3xl md:text-4xl font-bold text-theme-green mb-12"
+          >
+            Acknowledging Our Challenges to Overcome Them
+          </h2>
+          <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+            <div class="grid grid-cols-3 gap-4 mb-8">
+              <img
+                src="/images/water scarcity.webp"
+                alt="Water Scarcity"
+                class="rounded-lg grayscale hover:grayscale-0 transition-all duration-300"
+              />
+              <img
+                src="/images/broken road.jpg"
+                alt="Broken Roads"
+                class="rounded-lg grayscale hover:grayscale-0 transition-all duration-300"
+              />
+              <img
+                src="/images/crupption.jpg"
+                alt="Corruption"
+                class="rounded-lg grayscale hover:grayscale-0 transition-all duration-300"
+              />
+            </div>
+            <h3
+              id="poll-title"
+              class="text-2xl font-bold text-theme-green mb-4"
+            >
+              What is the BIGGEST issue our ward faces today?
+            </h3>
+            <form
+              class="flex flex-col md:flex-row justify-center items-center gap-4"
+            >
+              <label class="flex items-center gap-2 cursor-pointer"
+                ><input
+                  type="radio"
+                  name="poll"
+                  class="form-radio text-theme-green focus:ring-theme-marigold"
+                />
+                <span id="poll-op1">Water</span></label
+              >
+              <label class="flex items-center gap-2 cursor-pointer"
+                ><input
+                  type="radio"
+                  name="poll"
+                  class="form-radio text-theme-green focus:ring-theme-marigold"
+                />
+                <span id="poll-op2">Roads</span></label
+              >
+              <label class="flex items-center gap-2 cursor-pointer"
+                ><input
+                  type="radio"
+                  name="poll"
+                  class="form-radio text-theme-green focus:ring-theme-marigold"
+                />
+                <span id="poll-op3">Corruption</span></label
+              >
+              <button
+                id="poll-btn"
+                type="submit"
+                class="bg-theme-green text-white font-bold px-6 py-2 rounded-lg hover:bg-theme-green/90 transition-colors duration-300"
+              >
+                Vote
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 5. My Promise Section -->
+      <!-- ================================================== -->
+      <section id="promise" class="fade-in-section py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6">
+          <h2
+            id="promise-title"
+            class="text-3xl md:text-4xl font-bold text-theme-green mb-12 text-center"
+          >
+            My Unbreakable Commitment to You
+          </h2>
+          <div class="max-w-3xl mx-auto space-y-8">
+            <!-- Promise 1 -->
+            <div
+              class="flex items-start gap-6 p-4 rounded-lg transition-colors duration-300 hover:bg-gray-50"
+            >
+              <div
+                class="bg-theme-marigold text-theme-green p-4 rounded-full transition-transform duration-300 transform hover:scale-110"
+              >
+                <i class="fas fa-faucet text-2xl"></i>
+              </div>
+              <div>
+                <h3
+                  id="promise1-title"
+                  class="text-xl font-bold text-theme-green"
+                >
+                  Clean Water for Every Home
+                </h3>
+                <p id="promise1-text" class="text-gray-600">
+                  A time-bound plan for 100% functional water taps across our
+                  ward.
+                </p>
+              </div>
+            </div>
+            <!-- Promise 2 -->
+            <div
+              class="flex items-start gap-6 p-4 rounded-lg transition-colors duration-300 hover:bg-gray-50"
+            >
+              <div
+                class="bg-theme-marigold text-theme-green p-4 rounded-full transition-transform duration-300 transform hover:scale-110"
+              >
+                <i class="fas fa-road-bridge text-2xl"></i>
+              </div>
+              <div>
+                <h3
+                  id="promise2-title"
+                  class="text-xl font-bold text-theme-green"
+                >
+                  All-Weather Roads
+                </h3>
+                <p id="promise2-text" class="text-gray-600">
+                  Ensuring our main village paths are paved and durable for
+                  safe, easy travel.
+                </p>
+              </div>
+            </div>
+            <!-- Promise 3 -->
+            <div
+              class="flex items-start gap-6 p-4 rounded-lg transition-colors duration-300 hover:bg-gray-50"
+            >
+              <div
+                class="bg-theme-marigold text-theme-green p-4 rounded-full transition-transform duration-300 transform hover:scale-110"
+              >
+                <i class="fas fa-search-dollar text-2xl"></i>
+              </div>
+              <div>
+                <h3
+                  id="promise3-title"
+                  class="text-xl font-bold text-theme-green"
+                >
+                  Zero-Tolerance for Corruption
+                </h3>
+                <p id="promise3-text" class="text-gray-600">
+                  An open-door policy and public, transparent reporting of all
+                  allocated funds.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 6. Contact Me & 7. Ask a Question Sections -->
+      <!-- ================================================== -->
+      <section
+        id="contact"
+        class="fade-in-section py-16 md:py-24 bg-theme-green text-white"
+      >
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12">
+          <!-- Contact Me -->
+          <div class="text-center md:text-left">
+            <h2 id="contact-title" class="text-3xl md:text-4xl font-bold mb-4">
+              I Am Here to Listen.
+            </h2>
+            <p id="contact-text" class="mb-8 text-gray-300">
+              Reach out directly. Your voice matters.
+            </p>
+            <a
+              id="contact-cta"
+              href="https://wa.me/919905310021"
+              target="_blank"
+              class="inline-block bg-theme-marigold text-theme-green font-bold text-lg px-8 py-4 rounded-lg shadow-xl hover:bg-yellow-400 transition-transform transform hover:scale-105 duration-300"
+            >
+              <i class="fab fa-whatsapp mr-2"></i> Message on WhatsApp
+            </a>
+            <p id="contact-email" class="mt-6 text-gray-300">
+              Or email:
+              <a
+                href="mailto:zafarequbal123@gmail.com"
+                class="underline hover:text-theme-marigold transition-colors duration-300"
+                >zafarequbal123@gmail.com</a
+              >
+            </p>
+          </div>
+          <!-- Ask a Question -->
+          <div>
+            <div class="bg-white/10 p-8 rounded-lg">
+              <h3 id="ask-title" class="text-2xl font-bold mb-2">
+                Speak Freely.
+              </h3>
+              <p id="ask-text" class="mb-4 text-gray-300">
+                Your identity is protected. Share your questions or concerns
+                anonymously.
+              </p>
+              <form>
+                <textarea
+                  id="ask-placeholder"
+                  class="w-full h-32 p-4 rounded-lg text-gray-800 focus:ring-2 focus:ring-theme-marigold transition"
+                  placeholder="Your anonymous question or feedback..."
+                ></textarea>
+                <button
+                  id="ask-btn"
+                  type="submit"
+                  class="w-full mt-4 bg-theme-marigold text-theme-green font-bold py-3 rounded-lg hover:bg-yellow-400 transition-colors duration-300"
+                >
+                  Submit Securely
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- 8. Blog/Updates & 9. Gallery Sections -->
+      <!-- ================================================== -->
+      <section id="updates" class="fade-in-section py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6">
+          <h2
+            id="updates-title"
+            class="text-3xl md:text-4xl font-bold text-theme-green mb-12 text-center"
+          >
+            Latest Updates & Gallery
+          </h2>
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Blog/Updates -->
+            <div>
+              <h3
+                id="blog-title"
+                class="text-2xl font-bold text-theme-green mb-6"
+              >
+                From the Ground
+              </h3>
+              <div class="space-y-6">
+                <div class="border-b pb-4">
+                  <p class="text-sm text-gray-500">August 03, 2025</p>
+                  <a
+                    id="blog1-title"
+                    href="#"
+                    class="text-lg font-bold text-theme-green hover:text-theme-marigold transition-colors duration-300"
+                    >Update on the road project near the school.</a
+                  >
+                </div>
+                <div class="border-b pb-4">
+                  <p class="text-sm text-gray-500">August 02, 2025</p>
+                  <a
+                    id="blog2-title"
+                    href="#"
+                    class="text-lg font-bold text-theme-green hover:text-theme-marigold transition-colors duration-300"
+                    >Met with community elders to discuss water solutions.</a
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Photo Gallery -->
+            <div>
+              <h3
+                id="gallery-title"
+                class="text-2xl font-bold text-theme-green mb-6"
+              >
+                Photo Gallery
+              </h3>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/4A5C5A/FFFFFF?text=Meeting"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/FFC857/4A5C5A?text=Work"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/4A5C5A/FFFFFF?text=Event"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/FFC857/4A5C5A?text=People"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/4A5C5A/FFFFFF?text=Village"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                  <img
+                    src="https://placehold.co/200x200/FFC857/4A5C5A?text=Progress"
+                    alt="Gallery image"
+                    class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-110"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================== -->
+    <!-- Footer -->
+    <!-- ================================================== -->
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="container mx-auto px-6 text-center">
+        <div class="flex justify-center space-x-6 mb-4">
+          <a
+            href="#"
+            class="text-2xl hover:text-theme-marigold transition-colors duration-300"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a
+            href="#"
+            class="text-2xl hover:text-theme-marigold transition-colors duration-300"
+            ><i class="fab fa-twitter"></i
+          ></a>
+          <a
+            href="#"
+            class="text-2xl hover:text-theme-marigold transition-colors duration-300"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+        </div>
+        <p id="footer-disclaimer" class="text-gray-400">
+          This is a personal website and does not represent an official
+          government position.
+        </p>
+        <p class="text-gray-500 text-sm mt-2">
+          &copy; 2025 Zafar Equbal. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ================================================== -->
+    <!-- JavaScript for All Functionality -->
+    <!-- ================================================== -->
+    <script>
+      // --- 3D Background Setup ---
+      let scene, camera, renderer, particles;
+      let mouseX = 0,
+        mouseY = 0;
+      const windowHalfX = window.innerWidth / 2;
+      const windowHalfY = window.innerHeight / 2;
+
+      function init3D() {
+        const canvas = document.getElementById("bg-canvas");
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(
+          75,
+          window.innerWidth / window.innerHeight,
+          1,
+          1000
+        );
+        camera.position.z = 400;
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const particleCount = 5000;
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+        const color = new THREE.Color();
+        for (let i = 0; i < particleCount; i++) {
+          const x = Math.random() * 2000 - 1000;
+          const y = Math.random() * 2000 - 1000;
+          const z = Math.random() * 2000 - 1000;
+          positions[i * 3] = x;
+          positions[i * 3 + 1] = y;
+          positions[i * 3 + 2] = z;
+          color.set(0xffc857); // Marigold color
+          colors[i * 3] = color.r;
+          colors[i * 3 + 1] = color.g;
+          colors[i * 3 + 2] = color.b;
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(positions, 3)
+        );
+        geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        const material = new THREE.PointsMaterial({
+          size: 1.5,
+          vertexColors: true,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+        });
+        particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+        document.addEventListener("mousemove", onDocumentMouseMove, false);
+        window.addEventListener("resize", onWindowResize, false);
+      }
+
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      function onDocumentMouseMove(event) {
+        mouseX = (event.clientX - windowHalfX) / 10;
+        mouseY = (event.clientY - windowHalfY) / 10;
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const time = Date.now() * 0.00005;
+        camera.position.x += (mouseX - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+        particles.rotation.x = time * 0.25;
+        particles.rotation.y = time * 0.5;
+        renderer.render(scene, camera);
+      }
+
+      // --- Language Toggle Setup ---
+      const translations = {
+        en: {
+          // Nav
+          "nav-about": "About",
+          "nav-work": "My Work",
+          "nav-voice": "People's Voice",
+          "nav-issues": "Issues",
+          "nav-promise": "Promise",
+          "nav-contact": "Contact",
+          // Hero
+          "hero-name": "Zafar Equbal",
+          "hero-slogan":
+            'A New Dawn for Bediban Madhuban: <br class="sm:hidden"> <span class="font-bold">Youth. Honesty. Action.</span>',
+          "hero-cta": "See My Vision",
+          // About
+          "about-title": "Son of This Soil, Working for Its People.",
+          "about-text":
+            "I grew up on these very streets, drank the same water, and faced the same challenges. My mission is not born from politics, but from a deep-rooted desire to see our community thrive. I bring the energy of youth and a commitment to transparent, tireless work for Bediban Madhuban.",
+          // Work
+          "work-title": "Action That Speaks Louder Than Words",
+          "work1-title": "Nal-Jal Restoration",
+          "work1-text":
+            "Ensured over 50 families regained access to clean drinking water by leading the repair of the defunct Nal-Jal system.",
+          "work2-title": "Road Connectivity",
+          "work2-text":
+            "Organized and executed the repair of the critical path to the main market, easing travel for our farmers and students.",
+          "work3-title": "Fighting Corruption",
+          "work3-text":
+            "Successfully challenged the misuse of public funds, ensuring money for the people is spent on the people.",
+          // Voice
+          "voice-title": "Hear Directly From Our Neighbors",
+          "test1-text":
+            '"For the first time, a leader has listened and delivered. The water problem we faced for years is finally solved."',
+          "test1-author": "- A Resident, Ward 08",
+          "test2-text":
+            '"The new road has made a huge difference for my children going to school. We are grateful for his hard work."',
+          "test2-author": "- A Farmer's Family",
+          "test3-text":
+            '"He is honest and accessible. You can talk to him directly, and he actually takes action."',
+          "test3-author": "- A Local Shopkeeper",
+          // Issues
+          "issues-title": "Acknowledging Our Challenges to Overcome Them",
+          "poll-title": "What is the BIGGEST issue our ward faces today?",
+          "poll-op1": "Water",
+          "poll-op2": "Roads",
+          "poll-op3": "Corruption",
+          "poll-btn": "Vote",
+          // Promise
+          "promise-title": "My Unbreakable Commitment to You",
+          "promise1-title": "Clean Water for Every Home",
+          "promise1-text":
+            "A time-bound plan for 100% functional water taps across our ward.",
+          "promise2-title": "All-Weather Roads",
+          "promise2-text":
+            "Ensuring our main village paths are paved and durable for safe, easy travel.",
+          "promise3-title": "Zero-Tolerance for Corruption",
+          "promise3-text":
+            "An open-door policy and public, transparent reporting of all allocated funds.",
+          // Contact
+          "contact-title": "I Am Here to Listen.",
+          "contact-text": "Reach out directly. Your voice matters.",
+          "contact-cta":
+            '<i class="fab fa-whatsapp mr-2"></i> Message on WhatsApp',
+          "contact-email":
+            'Or email: <a href="mailto:contact@zafarequbal.in" class="underline hover:text-theme-marigold transition-colors duration-300">contact@zafarequbal.in</a>',
+          "ask-title": "Speak Freely.",
+          "ask-text":
+            "Your identity is protected. Share your questions or concerns anonymously.",
+          "ask-placeholder": "Your anonymous question or feedback...",
+          "ask-btn": "Submit Securely",
+          // Updates
+          "updates-title": "Latest Updates & Gallery",
+          "blog-title": "From the Ground",
+          "blog1-title": "Update on the road project near the school.",
+          "blog2-title":
+            "Met with community elders to discuss water solutions.",
+          "gallery-title": "Photo Gallery",
+          // Footer
+          "footer-disclaimer":
+            "This is a personal website and does not represent an official government position.",
+        },
+        hi: {
+          // Nav
+          "nav-about": "परिचय",
+          "nav-work": "मेरा काम",
+          "nav-voice": "जनता की आवाज",
+          "nav-issues": "मुद्दे",
+          "nav-promise": "मेरा वादा",
+          "nav-contact": "संपर्क",
+          // Hero
+          "hero-name": "ज़फ़र इक़बाल",
+          "hero-slogan":
+            'बेदीबन मधुबन के लिए एक नई सुबह: <br class="sm:hidden"> <span class="font-bold">युवा। ईमानदारी। काम।</span>',
+          "hero-cta": "मेरा विज़न देखें",
+          // About
+          "about-title": "इसी मिट्टी का बेटा, यहाँ के लोगों के लिए।",
+          "about-text":
+            "मैं इन्हीं गलियों में पला-बढ़ा हूँ, वही पानी पिया है और उन्हीं चुनौतियों का सामना किया है। मेरा मिशन राजनीति से नहीं, बल्कि हमारे समुदाय को समृद्ध देखने की गहरी इच्छा से पैदा हुआ है। मैं युवाओं की ऊर्जा और बेदीबन मधुबन के लिए पारदर्शी, अथक परिश्रम करने की प्रतिबद्धता लेकर आया हूँ।",
+          // Work
+          "work-title": "काम जो शब्दों से ज़्यादा बोलता है",
+          "work1-title": "नल-जल की बहाली",
+          "work1-text":
+            "बंद पड़े नल-जल व्यवस्था की मरम्मत का नेतृत्व करके 50 से अधिक परिवारों को फिर से स्वच्छ पेयजल उपलब्ध कराया।",
+          "work2-title": "सड़क संपर्क",
+          "work2-text":
+            "मुख्य बाजार तक जाने वाले महत्वपूर्ण रास्ते की मरम्मत का आयोजन और क्रियान्वयन किया, जिससे हमारे किसानों और छात्रों के लिए यात्रा आसान हो गई।",
+          "work3-title": "भ्रष्टाचार के खिलाफ लड़ाई",
+          "work3-text":
+            "सार्वजनिक धन के दुरुपयोग को सफलतापूर्वक चुनौती दी, यह सुनिश्चित करते हुए कि जनता का पैसा जनता पर ही खर्च हो।",
+          // Voice
+          "voice-title": "सीधे हमारे पड़ोसियों से सुनें",
+          "test1-text":
+            '"पहली बार किसी नेता ने हमारी बात सुनी और काम किया। सालों से चली आ रही पानी की समस्या आखिरकार हल हो गई।"',
+          "test1-author": "- एक निवासी, वार्ड 08",
+          "test2-text":
+            '"नई सड़क बनने से मेरे बच्चों को स्कूल जाने में बहुत आसानी हुई है। हम उनकी कड़ी मेहनत के लिए आभारी हैं।"',
+          "test2-author": "- एक किसान का परिवार",
+          "test3-text":
+            '"वह ईमानदार और सुलभ हैं। आप उनसे सीधे बात कर सकते हैं, और वह वास्तव में कार्रवाई करते हैं।"',
+          "test3-author": "- एक स्थानीय दुकानदार",
+          // Issues
+          "issues-title": "चुनौतियों को स्वीकार कर, उन पर विजय प्राप्त करना",
+          "poll-title": "आज हमारे वार्ड की सबसे बड़ी समस्या क्या है?",
+          "poll-op1": "पानी",
+          "poll-op2": "सड़कें",
+          "poll-op3": "भ्रष्टाचार",
+          "poll-btn": "वोट दें",
+          // Promise
+          "promise-title": "आपके प्रति मेरी अटूट प्रतिबद्धता",
+          "promise1-title": "हर घर के लिए स्वच्छ पानी",
+          "promise1-text":
+            "हमारे वार्ड में 100% कार्यात्मक पानी के नलों के लिए एक समयबद्ध योजना।",
+          "promise2-title": "हर मौसम में चलने वाली सड़कें",
+          "promise2-text":
+            "यह सुनिश्चित करना कि हमारे गाँव के मुख्य रास्ते सुरक्षित और आसान यात्रा के लिए पक्के और टिकाऊ हों।",
+          "promise3-title": "भ्रष्टाचार के प्रति जीरो-टॉलरेंस",
+          "promise3-text":
+            "एक खुली नीति और सभी आवंटित धन की सार्वजनिक, पारदर्शी रिपोर्टिंग।",
+          // Contact
+          "contact-title": "मैं सुनने के लिए यहां हूं।",
+          "contact-text": "सीधे संपर्क करें। आपकी आवाज मायने रखती है।",
+          "contact-cta":
+            '<i class="fab fa-whatsapp mr-2"></i> व्हाट्सएप पर संदेश भेजें',
+          "contact-email":
+            'या ईमेल करें: <a href="mailto:contact@zafarequbal.in" class="underline hover:text-theme-marigold transition-colors duration-300">contact@zafarequbal.in</a>',
+          "ask-title": "खुलकर बोलें।",
+          "ask-text":
+            "आपकी पहचान सुरक्षित है। अपने प्रश्न या चिंताएं गुमनाम रूप से साझा करें।",
+          "ask-placeholder": "आपका गुमनाम प्रश्न या प्रतिक्रिया...",
+          "ask-btn": "सुरक्षित रूप से सबमिट करें",
+          // Updates
+          "updates-title": "नवीनतम अपडेट और गैलरी",
+          "blog-title": "ग्राउंड से",
+          "blog1-title": "स्कूल के पास सड़क परियोजना पर अपडेट।",
+          "blog2-title":
+            "पानी के समाधान पर चर्चा के लिए समुदाय के बुजुर्गों से मुलाकात की।",
+          "gallery-title": "फोटो गैलरी",
+          // Footer
+          "footer-disclaimer":
+            "यह एक व्यक्तिगत वेबसाइट है और यह किसी आधिकारिक सरकारी पद का प्रतिनिधित्व नहीं करती है।",
+        },
+      };
+      let currentLanguage = "en";
+      function toggleLanguage() {
+        currentLanguage = currentLanguage === "en" ? "hi" : "en";
+        document.body.classList.toggle("lang-hi", currentLanguage === "hi");
+        for (const id in translations[currentLanguage]) {
+          const element = document.getElementById(id);
+          if (element) {
+            element.innerHTML = translations[currentLanguage][id];
+          }
+        }
+        const toggleButton = document.getElementById("lang-toggle-btn");
+        const toggleButtonMobile = document.getElementById(
+          "lang-toggle-btn-mobile"
+        );
+        const buttonText =
+          currentLanguage === "en" ? "हिंदी / EN" : "EN / हिंदी";
+        if (toggleButton) {
+          toggleButton.innerHTML = buttonText;
+        }
+        if (toggleButtonMobile) {
+          toggleButtonMobile.innerHTML = buttonText;
+        }
+        const askPlaceholder = document.getElementById("ask-placeholder");
+        if (askPlaceholder) {
+          askPlaceholder.placeholder =
+            translations[currentLanguage]["ask-placeholder"];
+        }
+      }
+
+      // --- Animate on Scroll Setup ---
+      function initScrollAnimation() {
+        const sections = document.querySelectorAll(".fade-in-section");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1, // Trigger when 10% of the section is visible
+          }
+        );
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+      }
+
+      // Initialize everything on window load
+      window.onload = function () {
+        init3D();
+        animate();
+        initScrollAnimation();
+      };
+    </script>
+  </body>
+</html>
